@@ -15,7 +15,7 @@ public class AbletonAlsParser: IAbletonParser
 
     public ProjectSummary Parse(AbletonProjectDirectory projectDirectory)
     {
-        var fileToParse = projectDirectory.projectFiles.FirstOrDefault();
+        var fileToParse = GetLatestProjectFile(projectDirectory);
         if (string.IsNullOrWhiteSpace(fileToParse))
         {
             return new ProjectSummary
@@ -245,5 +245,23 @@ public class AbletonAlsParser: IAbletonParser
         }
 
         return tracks.ToArray();
+    }
+
+    private string GetLatestProjectFile(AbletonProjectDirectory projectDirectory)
+    {
+        var newestFile = "";
+        var newestModifiedDateTime = new DateTime();
+
+        foreach (var projectFile in projectDirectory.projectFiles)
+        {
+            var lastWriteTime = File.GetLastWriteTime(projectFile);
+            if (lastWriteTime > newestModifiedDateTime)
+            {
+                newestFile = projectFile;
+                newestModifiedDateTime = lastWriteTime;
+            }
+        }
+        
+        return newestFile;
     }
 }
