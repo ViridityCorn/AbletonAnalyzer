@@ -38,7 +38,9 @@ public class Analyzer
             }
         });
 
-        foreach (var summary in summaries)
+        var orderedEnumerable = summaries.OrderByDescending(s => s.AbletonProjectDirectory.modifiedAt);
+
+        foreach (var summary in orderedEnumerable)
             Console.WriteLine(summary.ToString());
         stopwatch.Stop();
         Console.WriteLine($"Analysis completed in {stopwatch.ElapsedMilliseconds} ms.");
